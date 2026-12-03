@@ -30,12 +30,12 @@ int main(){
 
     //3.sum of squares 
     int f;
-    int squ=1;
+    long long squ=1;
     long long summation=0;
     cout<<"Enter a non negative number: "<<endl;
     cin>>f;
     for(int s=1; s<=f; s++){
-        squ= s*s;
+        squ= 1LL*s*s;
         summation= summation+squ;
     }
     cout<<"sum of squares of numbers is: "<<summation<<endl;
@@ -66,6 +66,9 @@ int main(){
     int reverse=0;
     cout<<"Enter a number: "<<endl;
     cin>>t;
+    if(t<0){
+        t=abs(t);
+    }
     int orig=t;
     while(t>0){
         int digi=t%10;
@@ -137,7 +140,7 @@ int main(){
     cin>>c;
     if(c==0){
         mul=0;
-        sum=0;
+        addn=0;
         ct=1;
     }
     else{
@@ -161,6 +164,7 @@ int main(){
     bool found=false;
     if(u==0){
         mult= 0;
+        cout<<"Multiplication is zero."<<endl;
     }
     else{
         for(; u>0; u=u/10){
@@ -177,6 +181,7 @@ int main(){
             cout<<"no even digits"<<endl;
         }
     }
+    
  
     //11. counting even and odd digits
     int k;
@@ -275,10 +280,12 @@ int main(){
     int number;
     cout<<"Enter a number: "<<endl;
     cin>>number;
+    if(number<0){
+        number=abs(number);
+    }
     int num=number%10;
     int large=num;
     int small=num;
-    
     if(number==0){
         large=0;
         small=0;
@@ -403,6 +410,36 @@ int main(){
     cout<<"The number of even digits: "<<Coun<<endl;
 
     cout<<"The number of odd digits: "<<Cnt<<endl;
+
+    //19.counting digits greater and smaller than the given digit
+    int Y,A;
+    int cT=0;
+    int cnT=0;
+    int S;
+    cout<<"Enter a number: "<<endl;
+    cin>>Y;
+    cout<<"Enter the digit(0-9): "<<endl;
+    cin>>A;
+    if(Y<0){
+        Y=abs(Y);
+    }
+    if(Y==0){
+        cT=0;
+        cnT=0;
+    }
+    else{
+        for(; Y>0; Y=Y/10){
+            S=Y%10;
+            if(S>A){
+                cT++;
+            }
+            else if(S<A){
+                cnT++;
+            }
+        }
+    }
+    cout<<"digits greater than "<<A<<" : "<<cT<<endl;
+    cout<<"digits smaller than "<<A<<" : "<<cnT<<endl;
 
 
     return 0;
