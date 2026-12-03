@@ -377,5 +377,34 @@ int main(){
 
     cout<<"The product of the first and last digit is: "<<Product<<endl;
 
+//17. count the number of even and odd digits of a number
+    int K,B;
+    int Coun=0;
+    int Cnt=0;
+    cout<<"Enter a number: "<<endl;
+    cin >> K;
+    if(K < 0){
+        K = -K;
+    }
+    if(K== 0){
+        Coun = 1;
+    }
+    else{
+        for(; K > 0; K = K / 10){
+            B = K % 10;
+
+        if(B % 2 == 0){
+            Coun++;
+        }
+        else{
+            Cnt++;
+        }
+        }
+    }
+    cout<<"The number of even digits: "<<Coun<<endl;
+    
+    cout<<"The number of odd digits: "<<Cnt<<endl;
+
+
     return 0;
 }
