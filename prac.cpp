@@ -1,4 +1,5 @@
 #include <iostream>
+#include <cstdlib>
 using namespace std;
 int main(){
     //1. sum of factorials from one to n
@@ -209,6 +210,9 @@ int main(){
     cout<<"enter a number: "<<endl;
     cin>>s;
     int z;
+    if(s<0){
+        s=abs(s);
+    }
     if(s==0){
         sct=0;
     }
@@ -223,12 +227,7 @@ int main(){
             }
         }
     }
-    if(sct>oct){
-        diff=sct-oct;
-    }
-    else{
-        diff=oct-sct;
-    }
+    diff=abs(sct-oct);
     cout<<"the difference between the sum of even and odd digits is: "<< diff <<endl;
 
     //13.count digits divisible by 3, 5 or both
@@ -402,7 +401,7 @@ int main(){
         }
     }
     cout<<"The number of even digits: "<<Coun<<endl;
-    
+
     cout<<"The number of odd digits: "<<Cnt<<endl;
 
 
