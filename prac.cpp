@@ -464,5 +464,43 @@ int main(){
     for(int i=0; i<10; i++){
         cout<<"The frequency of the digit "<<i<<" is: "<<frq[i]<<endl;
     }
+
+    //21. finding the second largest digit in a number
+    int F,G;
+    int Largest=-1;
+    int Second=-1;
+    cout<<"Enter a number: "<<endl;
+    cin>>F;
+    if(F<0){
+        F=abs(F);
+    }
+    if(F==0){
+        Largest=0;
+    }
+    else{
+        for(;F>0;F=F/10){
+            G=F%10;
+            if(G>Largest){
+                Second=Largest;
+                Largest=G;
+            }
+            else if(G==Largest){
+                continue;
+            }
+            else if(G<Largest && G>Second){
+                Second=G;
+            }
+        }
+    }
+    if(Second==-1){
+        cout<<"There is no second largest distinct digit."<<endl;
+    }
+    else{
+        cout<<"The second largest digit is: "<<Second<<endl;
+    }
+
+    cout<<"The largest digit is: "<<Largest<<endl;
+
+    
     return 0;
 }
