@@ -424,8 +424,10 @@ int main(){
         Y=abs(Y);
     }
     if(Y==0){
-        cT=0;
-        cnT=0;
+        if(Y<A){
+            cT=0;
+            cnT=1;
+        }
     }
     else{
         for(; Y>0; Y=Y/10){
@@ -441,6 +443,26 @@ int main(){
     cout<<"digits greater than "<<A<<" : "<<cT<<endl;
     cout<<"digits smaller than "<<A<<" : "<<cnT<<endl;
 
-
+    //20.counting frequency of each digit in a number
+    int num7;
+    int frq[10]={0};
+    cout<<"Enter a number: "<<endl;
+    cin>>num7;
+    int W;
+    if(num7<0){
+        num7= abs(num7);
+    }
+    if(num7==0){
+        frq[0]++;
+    }
+    else{
+        for(; num7>0; num7=num7/10){
+            W=num7%10;
+            frq[W]++;
+        }
+    }
+    for(int i=0; i<10; i++){
+        cout<<"The frequency of the digit "<<i<<" is: "<<frq[i]<<endl;
+    }
     return 0;
 }
