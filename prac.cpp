@@ -501,6 +501,37 @@ int main(){
 
     cout<<"The largest digit is: "<<Largest<<endl;
 
-    
+    //22. to find if a number is a strong number
+    int H;
+    int O;
+    int strong=0;
+    cout<<"Enter a number: "<<endl;
+    cin>>H;
+    if(H<0){
+        H=abs(H);
+    }
+    int Orig=H;
+    if(H==0){
+        cout<<"Not a strong number."<<endl;
+    }
+    else{
+        for(; H>0; H=H/10){
+            int facto=1;
+            O=H%10;
+            for(; O>0;O--){
+                facto=facto*O;
+            }
+            strong=strong+facto;
+        }
+        if(strong==Orig){
+            cout<<"The number is a strong number."<<endl;
+        }
+        else{
+            cout<<"The number is not a strong number."<<endl;
+        }
+    }
+
+
+
     return 0;
 }
