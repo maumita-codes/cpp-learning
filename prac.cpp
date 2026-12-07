@@ -531,7 +531,38 @@ int main(){
         }
     }
 
-
-
+    //23. to check for an automorphic number
+    int I;
+    int E;
+    int J;
+    cout<<"Enter a number: "<<endl;
+    cin>>I;
+    int P;
+    if(I<0){
+        I=abs(I);
+    }
+    int OriginL=I;
+    int Count=0;
+    J=I*I;
+    int power=1;
+    if(I==0){
+        cout<<"automorphic."<<endl;
+    }
+    else{
+        for(; I>0; I=I/10){
+            E=I%10;
+            Count++;
+        }
+        for(int i=0; i<Count; i++){
+            power=power*10;
+        }
+        P=J%power;
+        if(P==OriginL){
+            cout<<"automorphic."<<endl;
+        }
+        else{
+            cout<<"not automorphic."<<endl;
+        }
+    }
     return 0;
 }
