@@ -564,5 +564,34 @@ int main(){
             cout<<"not automorphic."<<endl;
         }
     }
+
+    //24.to check for a harshad number
+    int Num;
+    int Summ=0;
+    int Num1;
+    cout<<"Enter a number: "<<endl;
+    cin>>Num;
+    if(Num<0){
+        Num=abs(Num);
+    }
+    int Harshad=Num;
+    int Hi=0;
+    if(Num==0){
+        cout<<"not a Harshad number."<<endl;
+    }
+    else{
+        for(; Num>0; Num=Num/10){
+            Num1=Num%10;
+            Summ=Summ+Num1;
+        }
+        Hi= Harshad%Summ;
+        if(Hi==0){
+            cout<<"it is a harshad number."<<endl;
+        }
+        else{
+            cout<<"it is not a harshad number."<<endl;
+        }
+        
+    }
     return 0;
 }
