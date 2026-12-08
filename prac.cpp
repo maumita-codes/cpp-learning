@@ -593,5 +593,32 @@ int main(){
         }
         
     }
+
+    //25.to check for a perfect number
+    int M;
+    int N=0;
+    cout<<"Enter a number: "<<endl;
+    cin>>M;
+    if(M<0){
+        M=abs(M);
+    }
+    int Ori=M;
+    if(M==0){
+        cout<<"Not a perfect number."<<endl;
+    }
+    else{
+        for(int Ii=1; Ii<Ori; Ii++ ){
+            if(Ori%Ii==0){
+                N=N+Ii;
+            }
+        }
+        if(N==Ori){
+            cout<<"It is a perfect number."<<endl;
+        }
+        else{
+            cout<<"Not a perfect number."<<endl;
+        }
+    }
+
     return 0;
 }
