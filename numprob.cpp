@@ -34,7 +34,29 @@ int main(){
     }
     cout<<"Largest number: "<<large<<endl;
     cout<<"Second largest: "<<second<<endl;
+    
+    //2. counting the frequency of a digit in a number
+    int x,y,z;
+    int count[10]={0};
+    cout<<"Enter a number: "<<endl;
+    cin>>x;
+    if(x<0){
+        x=abs(x);
+    }
+    if(x==0){
+        count[0]++;
+    }
+    else{
+        for(; x>0; x=x/10){
+            y=x%10;
+            count[y]++;
+        }
+    }
+    for(int a=0; a<10;a++){
+        cout<<"The frequency of digit "<<a<<" : "<<count[a]<<endl;
+    }
 
+    
     return 0;
 }
 
