@@ -56,6 +56,30 @@ int main(){
         cout<<"The frequency of digit "<<a<<" : "<<count[a]<<endl;
     }
 
+    //Q3. reverse a number and check for a palindrome
+    int a,b;
+    int c=0;
+    cout<<"Enter a number: "<<endl;
+    cin>>a;
+    if(a<0){
+        a=abs(a);
+    }
+    int origi=a;
+    if(a==0){
+        cout<<"it is a palindrome."<<endl;
+    }
+    else{
+        for(; a>0; a=a/10){
+            b=a%10;
+            c=(c*10)+b;
+        }
+        if(c==origi){
+            cout<<"it is a palindrome number."<<endl;
+        }
+        else{
+            cout<<"not a palindrome number."<<endl;
+        }
+    }
     
     return 0;
 }
