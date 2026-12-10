@@ -1,6 +1,15 @@
 #include <iostream>
 using namespace std;
-
+long long cube(long long k){
+    return k*k*k;
+}
+long long fact(long long s){
+    int q=1;
+    for(;s>0;s--){
+        q=s*q;
+    }
+    return q;
+}
 int main(){
     //1.wap to find the second largest digit in a number
     int i;
@@ -78,6 +87,59 @@ int main(){
         }
         else{
             cout<<"not a palindrome number."<<endl;
+        }
+    }
+
+    //Q4. to check for an armstrong number
+    int f,k;
+    int m=0;
+    int strong=0;
+    cout<<"Enter a number: "<<endl;
+    cin>>f;
+    if(f<0){
+        f=abs(f);
+    }
+    int O=f;
+    if(f==0){
+        cout<<"it is an armstrong number."<<endl;
+    }
+    else{
+        for(;f>0;f=f/10){
+            k=f%10;
+            m=cube(k);
+            strong=strong+m;
+        }
+        if(strong==O){
+            cout<<"it is an armstrong number."<<endl;
+        }
+        else{
+            cout<<"Not an armstrong number."<<endl;
+        }
+    }
+
+    //Q5.to check for a strong number
+    int e,w,s;
+    int st=0;
+    cout<<"Enter a number: "<<endl;
+    cin>>e;
+    if(e<0){
+        e=abs(e);
+    }
+    int Or=e;
+    if(e==0){
+        cout<<"not a strong number."<<endl;
+    }
+    else{
+        for(;e>0;e=e/10){
+            w=e%10;
+            s=fact(w);
+            st=st+s;
+        }
+        if(st==Or){
+            cout<<"it is a strong number."<<endl;
+        }
+        else{
+            cout<<"Not a strong number."<<endl;
         }
     }
     
