@@ -204,6 +204,33 @@ int main(){
             cout<<"It is not a harshad number."<<endl;
         }
     }
+
+    //Q8. to check for a perfect number
+    int F,W;
+    int Summ=0;
+    cout<<"Enter a number: "<<endl;
+    cin>>F;
+    if(F<0){
+        F=abs(F);
+    }
+    int Origi=F;
+    if(F==0){
+        cout<<"It is not a perfect number."<<endl;
+    }
+    else{
+        for(int g=1;g<F;g++){
+            if(F%g==0){
+                Summ=Summ+g;
+            }
+        }
+        if(Summ==Origi){
+            cout<<"It is a perfect number."<<endl;
+        }
+        else{
+            cout<<"It is not a perfect number."<<endl;
+        }
+    }
+
     return 0;
 }
 
