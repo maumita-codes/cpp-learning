@@ -10,6 +10,9 @@ long long fact(long long s){
     }
     return q;
 }
+long long squ(long long Q){
+    return Q*Q;
+}
 int main(){
     //1.wap to find the second largest digit in a number
     int i;
@@ -143,6 +146,39 @@ int main(){
         }
     }
     
+
+    //Q6. to check for an automorphic number
+    int R,S;
+    int Auto;
+    cout<<"Enter a number: "<<endl;
+    cin>>R;
+    if(R<0){
+        R=abs(R);
+    }
+    int Ori=R;
+    int Squa=R*R;
+    int ct=0;
+    int pow=1;
+    int P;
+    if(R==0){
+        cout<<"it is an automorphic number."<<endl;
+    }
+    else{
+        for(; R>0; R=R/10){
+            S=R%10;
+            ct++;
+        }
+        for(int t=0;t<ct; t++){
+            pow=pow*10;
+        }
+        P=Squa%pow;
+        if(P==Ori){
+            cout<<"it is an automorphic number."<<endl;
+        }
+        else{
+            cout<<"it is not an automorphic number."<<endl;
+        }        
+    }
     return 0;
 }
 
