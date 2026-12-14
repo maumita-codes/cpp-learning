@@ -179,6 +179,31 @@ int main(){
             cout<<"it is not an automorphic number."<<endl;
         }        
     }
+
+    //Q7. to check for a harshad number
+    int H,I;
+    cout<<"Enter a number: "<<endl;
+    cin>>H;
+    if(H<0){
+        H=abs(H);
+    }
+    int Sum=0;
+    int J=H;
+    if(H==0){
+        cout<<"It is not a harshad number."<<endl;
+    }
+    else{
+        for(; H>0; H=H/10){
+            I=H%10;
+            Sum=Sum+I;
+        }
+        if(J%Sum==0){
+            cout<<"It is a harshad number."<<endl;
+        }
+        else{
+            cout<<"It is not a harshad number."<<endl;
+        }
+    }
     return 0;
 }
 
